@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create GS | Biblioteca de Assets para Games</title>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Montserrat', system-ui, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    .header {
+      background: #e60012;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #ffcc00;
+    }
+
+    .back-btn {
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-family: 'Orbitron', monospace;
+      font-weight: bold;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: white;
+      color: #e60012;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      padding: 60px 40px;
+      text-align: center;
+      border-bottom: 4px solid #e60012;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: #e60012;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: #333;
+    }
+
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 30px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: #e60012;
+      border-left: 5px solid #e60012;
+      padding-left: 20px;
+      margin-bottom: 30px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .card-info {
+      background: #f8f8f8;
+      border-radius: 16px;
+      padding: 25px;
+      margin: 20px 0;
+      border-left: 4px solid #e60012;
+    }
+
+    .card-info h3 {
+      color: #e60012;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .grid-assets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .asset-category {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+
+    .asset-category:hover {
+      border-color: #e60012;
+      box-shadow: 0 4px 12px rgba(230, 0, 18, 0.1);
+    }
+
+    .asset-category h4 {
+      color: #e60012;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .asset-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .asset-list li {
+      padding: 5px 0;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .asset-list li:before {
+      content: "✓ ";
+      color: #e60012;
+      font-weight: bold;
+    }
+
+    .warning-box {
+      background: #fff0f0;
+      border: 1px solid #ffcccc;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 25px 0;
+    }
+
+    .warning-box p {
+      margin: 0;
+      color: #cc0000;
+    }
+
+    .footer {
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+      border-top: 4px solid #e60012;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .section h2 {
+        font-size: 1.5rem;
+      }
+      .content {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="logo">CREATE <span>GS</span> + NINTENDO</div>
+    <a href="index.html" class="back-btn">← Voltar ao início</a>
+  </div>
+
+  <div class="hero">
+    <h1>🎨 Biblioteca de Assets para Games</h1>
+    <p>Milhares de sprites, sons, animações e modelos 3D gratuitos e royalty-free para seus projetos</p>
+  </div>
+
+  <div class="content">
+    <div class="section">
+      <h2>📦 O que são Assets?</h2>
+      <p>Assets são todos os recursos utilizados na construção de um jogo: imagens, sons, músicas, modelos 3D, animações, fontes e até mesmo scripts prontos. Ter uma boa coleção de assets acelera drasticamente o desenvolvimento, permitindo que você foque na mecânica e na diversão do jogo.</p>
+      <p>Todos os assets disponibilizados aqui são gratuitos para uso comercial e pessoal. Isso significa que você pode utilizá-los em seus jogos sem se preocupar com royalties ou atribuição obrigatória. A biblioteca é constantemente atualizada com novos conteúdos, muitos deles cedidos por desenvolvedores parceiros da comunidade.</p>
+    </div>
+
+    <div class="section">
+      <h2>🎨 Categorias de Assets Disponíveis</h2>
+      
+      <div class="grid-assets">
+        <div class="asset-category">
+          <h4>🖼️ Sprites e Pixel Art</h4>
+          <ul class="asset-list">
+            <li>Mais de 1000 sprites de personagens (heróis, vilões, NPCs)</li>
+            <li>Conjuntos de tiles para plataforma, RPG e aventura</li>
+            <li>Ícones de itens, poções, armas e equipamentos</li>
+            <li>Efeitos visuais (explosões, magias, partículas)</li>
+            <li>UI/HUD completa (botões, barras de vida, menus)</li>
+          </ul>
+        </div>
+
+        <div class="asset-category">
+          <h4>🎵 Trilhas Sonoras</h4>
+          <ul class="asset-list">
+            <li>Músicas para fases, menus e batalhas</li>
+            <li>Estilos: 8-bit, orquestral, eletrônico, ambiente</li>
+            <li>Loops perfeitos para jogos sem pausa na música</li>
+            <li>Mais de 200 faixas originais livres de royalties</li>
+          </ul>
+        </div>
+
+        <div class="asset-category">
+          <h4>🔊 Efeitos Sonoros (SFX)</h4>
+          <ul class="asset-list">
+            <li>Pulos, moedas, explosões, tiros e passos</li>
+            <li>Sons de interface (cliques, notificações, alertas)</li>
+            <li>Ambientes: chuva, vento, fogueira, multidão</li>
+            <li>Vozes e grunhidos para personagens</li>
+          </ul>
+        </div>
+
+        <div class="asset-category">
+          <h4>🗿 Modelos 3D</h4>
+          <ul class="asset-list">
+            <li>Personagens low poly estilo Nintendo</li>
+            <li>Cenários completos: florestas, castelos, cidades</li>
+            <li>Veículos, armas e props interativos</li>
+            <li>Compatíveis com Unity, Unreal e Blender</li>
+          </ul>
+        </div>
+
+        <div class="asset-category">
+          <h4>🎬 Animações</h4>
+          <ul class="asset-list">
+            <li>Spritesheets animados (andar, correr, pular, atacar)</li>
+            <li>Animações 2D frame a frame</li>
+            <li>Rigs prontos para animação 3D</li>
+            <li>Cutscenes e cinemáticas prontas</li>
+          </ul>
+        </div>
+
+        <div class="asset-category">
+          <h4>📝 Fontes e Textos</h4>
+          <ul class="asset-list">
+            <li>Fontes pixeladas e retrô</li>
+            <li>Tipografia estilizada para títulos e menus</li>
+            <li>Traduções de textos para localização</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚖️ Licenciamento e Direitos de Uso</h2>
+      <div class="card-info">
+        <h3>🎁 Assets Gratuitos e Royalty-Free</h3>
+        <p>Todos os assets disponibilizados através da parceria Create GS + Nintendo seguem uma licença permissiva. Você pode:</p>
+        <p>✓ Usar em projetos comerciais e não comerciais<br>
+        ✓ Modificar e adaptar os assets conforme sua necessidade<br>
+        ✓ Distribuir jogos contendo esses assets sem pagar royalties<br>
+        ✗ Não é permitido redistribuir os assets individualmente fora do contexto do jogo<br>
+        ✗ Não é permitido usar marcas registradas da Nintendo sem autorização específica</p>
+        <p>Recomendamos sempre verificar os termos específicos de cada asset, pois alguns podem ter exigências adicionais de atribuição. Em caso de dúvidas, nossa equipe está disponível para esclarecimentos.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🛠️ Ferramentas Recomendadas para Criar Seus Próprios Assets</h2>
+      <p>Além de baixar assets prontos, você pode criar seus próprios recursos com ferramentas excelentes e muitas delas gratuitas:</p>
+      <p><strong>Artes e Sprites:</strong> Aseprite (pixel art profissional), Krita (desenho digital gratuito), GIMP (edição de imagens), Piskel (pixel art online).</p>
+      <p><strong>Modelagem 3D:</strong> Blender (completo e gratuito), Blockbench (modelos low poly e voxel), SketchUp (para iniciantes).</p>
+      <p><strong>Áudio e Música:</strong> Audacity (gravação e edição de som), Bosca Ceoil (criação de música chiptune), LMMS (estação de trabalho musical gratuita), BFXR (gerador de efeitos sonoros 8-bit).</p>
+      <p><strong>Animação:</strong> DragonBones (animações 2D), Spine (animações avançadas, versão gratuita limitada), Synfig Studio (animações 2D vetoriais).</p>
+      <p>Criar seus próprios assets dá um toque único ao seu jogo e desenvolve habilidades valiosas. A comunidade está cheia de tutoriais para todas essas ferramentas.</p>
+    </div>
+
+    <div class="section">
+      <h2>📥 Como Baixar e Utilizar os Assets</h2>
+      <p>Para acessar a biblioteca completa de assets, você precisa estar cadastrado na comunidade Create GS. O cadastro é gratuito e dá acesso a:</p>
+      <p>• Repositório com todos os assets organizados por categoria<br>
+      • Busca por tags e filtros avançados<br>
+      • Downloads em lote para projetos grandes<br>
+      • Atualizações semanais com novos conteúdos<br>
+      • Suporte prioritário da equipe</p>
+      <p>O acesso aos assets é feito diretamente pela nossa plataforma. Basta criar sua conta, explorar as categorias e fazer o download individual ou em pacotes completos. Todos os arquivos estão em formatos padrão da indústria (PNG, WAV, MP3, FBX, GLTF).</p>
+      <div class="warning-box">
+        <p><strong>⚠️ Importante:</strong> Nunca utilize assets protegidos por direitos autorais de terceiros sem permissão. Respeitar a propriedade intelectual é fundamental para um ecossistema saudável de desenvolvimento de jogos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><i data-feather="box"></i> Biblioteca de assets em parceria com a Nintendo - Conteúdo gratuito e livre de royalties</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;">© 2025 Create GS - Todos os direitos reservados</p>
+  </div>
+
+  <script>
+    feather.replace();
+  </script>
+</body>
+
+</html>

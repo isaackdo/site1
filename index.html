@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Create GS + Nintendo | Parceria Oficial</title>
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+  <!-- Leaflet CSS e JS para mapa interativo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Montserrat', system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #e60012 0%, #b00020 100%);
+      position: relative;
+      border-bottom: 4px solid #ffcc00;
+    }
+
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    header nav p {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    header nav p span {
+      color: #ffcc00;
+    }
+
+    header nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    header nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+
+    header nav ul li a:hover {
+      color: #ffcc00;
+      text-decoration: underline;
+    }
+
+    .header-content {
+      text-align: center;
+      padding: 80px 20px 100px;
+      color: white;
+    }
+
+    .header-content h1 {
+      font-size: 4rem;
+      font-family: 'Orbitron', monospace;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      opacity: 0.95;
+    }
+
+    .header-content button {
+      background: #ffcc00;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      font-family: 'Orbitron', monospace;
+      border-radius: 50px;
+      cursor: pointer;
+      color: #e60012;
+      transition: all 0.3s;
+    }
+
+    .header-content button:hover {
+      background: #ffdd33;
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* SEÇÃO DE PARCERIA NINTENDO */
+    .nintendo-partnership {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      border-top: 4px solid #e60012;
+      border-bottom: 4px solid #e60012;
+      padding: 50px 40px;
+    }
+
+    .partnership-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .partnership-logo {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .partnership-logo img {
+      max-width: 220px;
+      width: 100%;
+      filter: drop-shadow(0 4px 12px rgba(230, 0, 18, 0.3));
+      transition: all 0.3s;
+    }
+
+    .partnership-logo img:hover {
+      transform: scale(1.02);
+    }
+
+    .partnership-text {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .partnership-text h2 {
+      font-size: 2rem;
+      color: #e60012;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .partnership-text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .partnership-badge {
+      background: #e60012;
+      color: white;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      font-family: 'Orbitron', monospace;
+    }
+
+    /* PACOTES / PLATAFORMAS */
+    .pacotes {
+      padding: 60px 40px;
+      background: #fafafa;
+    }
+
+    .pacotes-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #e60012;
+      font-family: 'Orbitron', monospace;
+      margin-bottom: 50px;
+    }
+
+    .pacotes-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      width: 280px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      position: relative;
+      border: 1px solid #eee;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(230, 0, 18, 0.15);
+      border-color: #e60012;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-tag {
+      position: absolute;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .card-tag-top {
+      top: 12px;
+      right: 12px;
+      background: #ffcc00;
+      color: #e60012;
+    }
+
+    .card-tag-bottom {
+      bottom: 12px;
+      left: 12px;
+      background: #e60012;
+      color: white;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h1 {
+      font-size: 1.2rem;
+      color: #e60012;
+      margin-bottom: 12px;
+    }
+
+    .card-content ul {
+      list-style: none;
+    }
+
+    .card-content li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .card-content li i {
+      width: 16px;
+      height: 16px;
+      color: #e60012;
+    }
+
+    /* SERVIÇOS / RECURSOS (BOTÕES) */
+    .servicos {
+      padding: 60px 40px;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+    }
+
+    .servicos-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #e60012;
+      font-family: 'Orbitron', monospace;
+      margin-bottom: 50px;
+    }
+
+    .servicos-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .servicos .card {
+      width: 320px;
+      text-align: center;
+      padding: 35px 25px;
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #eee;
+      transition: all 0.3s;
+    }
+
+    .servicos .card:hover {
+      border-color: #e60012;
+      transform: translateY(-5px);
+    }
+
+    .servicos .card i {
+      width: 70px;
+      height: 70px;
+      color: #e60012;
+      margin-bottom: 20px;
+    }
+
+    .servicos .card h3 {
+      font-size: 1.4rem;
+      color: #e60012;
+      margin-bottom: 15px;
+    }
+
+    .servicos .card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    .btn-style {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #e60012;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-family: 'Orbitron', monospace;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-style:hover {
+      background: #b00020;
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(230, 0, 18, 0.3);
+    }
+
+    /* MAPA */
+    #map {
+      height: 400px;
+      width: 100%;
+      border-top: 4px solid #e60012;
+      border-bottom: 4px solid #e60012;
+    }
+
+    /* CONTATO */
+    .contato {
+      background: #1a1a1a;
+      position: relative;
+      padding: 60px 40px;
+      min-height: 480px;
+    }
+
+    .contato .contato-card {
+      width: 380px;
+      height: auto;
+      padding: 30px;
+      background: white;
+      position: absolute;
+      z-index: 99;
+      border-radius: 20px;
+      top: calc(50% - 200px);
+      left: calc(20% - 190px);
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid #eee;
+    }
+
+    .contato .contato-card h1 {
+      color: #e60012;
+      font-family: 'Orbitron', monospace;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+    }
+
+    .contato .contato-card li {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    .contato .contato-card li svg {
+      width: 18px;
+      margin-right: 10px;
+      color: #e60012;
+    }
+
+    .nintendo-address {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #e60012;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.85rem;
+      color: white;
+    }
+
+    footer i {
+      color: #ffcc00;
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 1000px) {
+      .contato .contato-card {
+        position: static;
+        margin: 0 auto 30px;
+        width: 90%;
+      }
+      .contato {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header nav {
+        flex-direction: column;
+        text-align: center;
+      }
+      header nav ul {
+        gap: 20px;
+      }
+      .header-content h1 {
+        font-size: 2.5rem;
+      }
+      .partnership-text h2 {
+        font-size: 1.5rem;
+      }
+      .servicos-title, .pacotes-title {
+        font-size: 1.8rem;
+      }
+      .contato .contato-card {
+        width: 95%;
+        left: 2.5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p>CREATE <span>GS</span></p>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#pacotes">Ferramentas</a></li>
+        <li><a href="#servicos">Recursos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div id="home" class="header-content">
+      <h1>Create GS</h1>
+      <p>Create G>ame S>tudio - O maior indicador de plataformas para criação de jogos!</p>
+      <button>Explorar agora</button>
+    </div>
+  </header>
+
+  <!-- SEÇÃO DE PARCERIA COM A NINTENDO -->
+  <section class="nintendo-partnership">
+    <div class="partnership-container">
+      <div class="partnership-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Nintendo.svg/256px-Nintendo.svg.png" 
+             alt="Logo Nintendo Parceria"
+             onerror="this.src='https://logodownload.org/wp-content/uploads/2016/07/nintendo-logo-0.png'">
+      </div>
+      <div class="partnership-text">
+        <h2>
+          <i data-feather="award"></i> 
+          Parceria Oficial Create GS x Nintendo
+        </h2>
+        <p><strong>Estamos orgulhosos em anunciar a aliança estratégica com a Nintendo Co., Ltd.!</strong> 
+          Esta parceria trará conteúdos exclusivos, treinamentos de desenvolvimento para Nintendo Switch e 
+          acesso antecipado a recursos oficiais para criadores brasileiros.
+        </p>
+        <p>
+          A partir de 2025, a Create GS se torna um dos hubs oficiais de indicação de ferramentas licenciadas 
+          pela Nintendo, promovendo workshops e game jams com suporte da Big N.
+        </p>
+        <span class="partnership-badge">✨ Selo Nintendo Certified Partner ✨</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO PACOTES (PLATAFORMAS) -->
+  <section id="pacotes" class="pacotes">
+    <h1 class="pacotes-title">Plataformas mais indicadas para criar jogos!</h1>
+    <div class="pacotes-cards">
+      <div class="card">
+        <div class="card-tag card-tag-top"><p>Popular</p></div>
+        <div class="card-tag card-tag-bottom"><p>Grátis</p></div>
+        <img class="card-image" src="assets/jeri.png" alt="Unity">
+        <div class="card-content">
+          <h1>Unity - Game Engine</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Editor visual intuitivo</li>
+            <li><i data-feather="wifi"></i>Asset Store integrada</li>
+            <li><i data-feather="map"></i>Suporte 2D e 3D</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top"><p>Destaque</p></div>
+        <div class="card-tag card-tag-bottom"><p>Grátis</p></div>
+        <img class="card-image" src="assets/miami.jpeg" alt="Godot">
+        <div class="card-content">
+          <h1>Godot Engine - Código aberto</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>100% gratuito e open-source</li>
+            <li><i data-feather="wifi"></i>Script próprio GDScript</li>
+            <li><i data-feather="map"></i>Leve e multiplataforma</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top"><p>Profissional</p></div>
+        <div class="card-tag card-tag-bottom"><p>Pago</p></div>
+        <img class="card-image" src="assets/berlim.jpeg" alt="Unreal">
+        <div class="card-content">
+          <h1>Unreal Engine - Gráficos AAA</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Gráficos fotorrealistas</li>
+            <li><i data-feather="wifi"></i>Blueprints visuais</li>
+            <li><i data-feather="map"></i>Suporte a Nanite/Lumen</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top"><p>Novato</p></div>
+        <div class="card-tag card-tag-bottom"><p>Grátis</p></div>
+        <img class="card-image" src="assets/fortalezaa.jpg" alt="Construct">
+        <div class="card-content">
+          <h1>Construct 3 - Sem código</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Interface drag-and-drop</li>
+            <li><i data-feather="wifi"></i>Exporta para HTML5</li>
+            <li><i data-feather="map"></i>Ideal para iniciantes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top"><p>Mobile</p></div>
+        <div class="card-tag card-tag-bottom"><p>Freemium</p></div>
+        <img class="card-image" src="assets/canada.jpg" alt="GameSalad">
+        <div class="card-content">
+          <h1>GameSalad - Criador mobile</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Publique na App Store</li>
+            <li><i data-feather="wifi"></i>Comportamentos visuais</li>
+            <li><i data-feather="map"></i>Focado em 2D mobile</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top"><p>2D Pixel</p></div>
+        <div class="card-tag card-tag-bottom"><p>Grátis</p></div>
+        <img class="card-image" src="assets/fortaleza.jpg" alt="GameMaker">
+        <div class="card-content">
+          <h1>GameMaker - Jogos 2D</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Famoso por jogos indie</li>
+            <li><i data-feather="wifi"></i>Linguagem GML</li>
+            <li><i data-feather="map"></i>Grande comunidade</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO SERVIÇOS / RECURSOS (BOTÕES) -->
+  <section id="servicos" class="servicos">
+    <h1 class="servicos-title">Recursos para desenvolvedores</h1>
+    <div class="servicos-cards">
+      <div class="card">
+        <i data-feather="map"></i>
+        <div class="card-content">
+          <h3>Tutoriais passo a passo</h3>
+          <p>Aprenda a criar seu primeiro jogo com guias completos e projetos prontos para estudos!</p>
+        </div>
+        <a href="tutoriais-page.html" class="btn-style" target="_blank">VER TUTORIAIS</a>
+      </div>
+
+      <div class="card">
+        <i data-feather="camera"></i>
+        <div class="card-content">
+          <h3>Assets e recursos gratuitos</h3>
+          <p>Sprites, sons, animações e efeitos sonoros sem royalty para seus projetos!</p>
+        </div>
+        <a href="assets-page.html" class="btn-style" target="_blank">BAIXAR ASSETS</a>
+      </div>
+      
+      <div class="card">
+        <i data-feather="navigation"></i>
+        <div class="card-content">
+          <h3>Comunidade e Fóruns</h3>
+          <p>Tire dúvidas, compartilhe projetos e encontre parceiros para game dev!</p>
+        </div>
+        <a href="comunidade-page.html" class="btn-style" target="_blank">PARTICIPAR</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO + MAPA (Localização Nintendo Japão) -->
+  <section id="contato" class="contato">
+    <div class="contato-card">
+      <h1>Entre em contato</h1>
+      <ul>
+        <li><i data-feather="map-pin"></i>Game Dev Community - Online</li>
+        <li><i data-feather="mail"></i>contato@creategs.com</li>
+        <li><i data-feather="phone"></i>(85) 3100-4455</li>
+        <li><i data-feather="flag"></i>Parceria Nintendo - Sede mundial</li>
+      </ul>
+      <div class="nintendo-address">
+        📍 11-1 Hokotate-cho, Kamitoba, Minami-ku, Kyoto, Japão<br>
+        🎮 Casa da Mario, Zelda, Pokémon e inovação nos games!<br>
+        ✨ Sede da nossa grande parceria.
+      </div>
+    </div>
+    <div id="map"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Create GS - Em parceria com Nintendo. Todos os direitos reservados. <i data-feather="heart"></i></p>
+  </footer>
+
+  <script>
+    feather.replace();
+
+    // Smooth scroll para âncoras
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Mapa com Leaflet - Localização exata da Nintendo Co., Ltd., Kyoto, Japão
+    const nintendoLat = 34.966531;
+    const nintendoLng = 135.758116;
+
+    const map = L.map('map').setView([nintendoLat, nintendoLng], 15);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CartoDB',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    const marker = L.marker([nintendoLat, nintendoLng]).addTo(map);
+    marker.bindPopup(`
+      <strong>🏢 Nintendo Co., Ltd. - Sede Global</strong><br>
+      📍 11-1 Hokotate-cho, Kamitoba, Minami-ku, Kyoto, Japão<br>
+      🌟 Casa da Mario, Zelda, Pokémon e inovação nos games!<br>
+      <span style="color:#e60012;">✨ Sede da nossa grande parceira ✨</span>
+    `).openPopup();
+
+    L.circle([nintendoLat, nintendoLng], {
+      color: '#e60012',
+      weight: 3,
+      fillColor: '#e60012',
+      fillOpacity: 0.15,
+      radius: 120
+    }).addTo(map);
+
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+  </script>
+</body>
+
+</html>

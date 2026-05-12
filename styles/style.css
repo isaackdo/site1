@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #0a0a0f;
+  color: #e0e0e0;
+}
+
+ul {
+  list-style: none
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  height: calc(100vh - 150px);
+  background: linear-gradient(135deg, rgba(11, 11, 14, 0.95) 0%, rgba(17, 17, 20, 0.85) 100%), 
+              no-repeat center/cover url('/assets/bhg.jpg');
+  position: relative;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 30px;
+  color: #e0e0e0;
+  padding: 20px 0;
+  backdrop-filter: blur(5px);
+}
+
+header nav p {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.5em;
+  transition: all 0.3s;
+  font-family: 'Orbitron', monospace;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  letter-spacing: 2px;
+}
+
+header nav p:hover {
+  text-shadow: 0px 0px 15px #00ffff, 0px 0px 5px #00ffff;
+  color: #00ffff;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+}
+
+header nav ul li {
+  margin: 0 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+
+header nav ul li:hover {
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+  transform: translateY(-2px);
+}
+
+.header-content {
+  color: #fff;
+  font-weight: bold;
+  max-width: 400px;
+  margin: 150px auto;
+  text-align: center;
+  animation: ease text-move 2s forwards, glowPulse 3s infinite;
+}
+
+.header-content h1 {
+  margin-bottom: 10px;
+  font-size: 4rem;
+  font-family: 'Orbitron', monospace;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+  letter-spacing: 3px;
+}
+
+.header-content p {
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes text-move {
+  from {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 10px rgba(0, 255, 255, 0.3); }
+  50% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8); }
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-family: 'Orbitron', monospace;
+  border: 1px solid #00ffff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #00ffff;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #00ffff 0%, #0099ff 100%);
+  color: #0a0a0f;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  border-color: #fff;
+  transform: scale(1.05);
+}
+
+/* PACOTES */
+.pacotes {
+  background: linear-gradient(180deg, #0f0f1a 0%, #0a0a0f 100%);
+  padding: 50px 25px;
+  position: relative;
+}
+
+.pacotes::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffff, #a5f3a5, transparent);
+}
+
+.pacotes .pacotes-cards {
+  margin: auto;
+  max-width: 950px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pacotes .pacotes-title {
+  width: 100%;
+  margin: auto;
+  padding: 15px;
+  text-align: center;
+}
+
+.pacotes .pacotes-title h2 {
+  font-family: 'Orbitron', monospace;
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  font-size: 2rem;
+}
+
+.pacotes .card {
+  margin: 25px;
+  width: 250px;
+  height: 350px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.1);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.pacotes .card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffff, #a8f079, #00ffff);
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+
+.pacotes .card:hover::before {
+  opacity: 1;
+}
+
+.pacotes .card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(0, 255, 255, 0.3);
+}
+
+.pacotes .card-image {
+  width: 250px;
+  height: 200px;
+  border-radius: 16px 16px 0 0;
+  object-fit: cover;
+  filter: brightness(0.8) contrast(1.2);
+  transition: all 0.4s;
+}
+
+.pacotes .card:hover .card-image {
+  filter: brightness(1) contrast(1.3);
+}
+
+.pacotes .card-content {
+  padding: 0 15px;
+}
+
+.pacotes .card-content h1 {
+  font-size: 0.9rem;
+  color: #00ffff;
+}
+
+.pacotes .card-content ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding-left: 0;
+}
+
+.pacotes .card-content ul li {
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  margin: 3px 0px;
+  color: #888;
+  font-weight: bold;
+}
+
+.pacotes .card-content li svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  filter: drop-shadow(0 0 2px #00ffff);
+}
+
+.pacotes .card .card-tag-top {
+  position: absolute;
+  background: linear-gradient(135deg, #9df879, #7ff87b);
+  right: 0;
+  top: 15px;
+  border-radius: 8px 0 0 8px;
+  padding: 5px 10px;
+  box-shadow: 0 2px 10px rgba(255, 0, 255, 0.3);
+}
+
+.pacotes .card .card-tag-bottom {
+  position: absolute;
+  left: 0;
+  top: 160px;
+  background: linear-gradient(135deg, #00ffff, #0099ff);
+  border-radius: 0 8px 8px 0;
+  padding: 5px 10px;
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+}
+
+.pacotes .card .card-tag p {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+/* SERVIÇOS */
+.servicos {
+  padding: 50px 15px;
+  background: #0d0d12;
+  position: relative;
+}
+
+.servicos .servicos-title {
+  text-align: center;
+  margin: 25px;
+}
+
+.servicos .servicos-title h2 {
+  font-family: 'Orbitron', monospace;
+  color: #85f876;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+  font-size: 2rem;
+}
+
+.servicos .servicos-cards {
+  display: flex;
+  padding: 35px 0;
+  max-width: 950px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: auto;
+}
+
+.servicos .card {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 20px;
+  background: rgba(26, 26, 46, 0.5);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.servicos .card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+}
+
+.servicos .card svg {
+  width: 60px;
+  height: 60px;
+  margin: 30px 0;
+  transition: all 0.4s;
+  filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5));
+}
+
+.servicos .card svg:hover {
+  color: #00ffff;
+  filter: drop-shadow(0 0 15px #00ffff);
+  transform: scale(1.15) rotate(5deg);
+}
+
+.servicos .card h3 {
+  font-weight: bold;
+  color: #00ffff;
+  font-family: 'Orbitron', monospace;
+}
+
+.servicos .card p {
+  color: #888;
+  font-size: .8rem;
+  text-align: center;
+}
+
+.servicos .card .card-content {
+  height: 100px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Map Container */
+#map {
+  height: 400px;
+  width: 100%;
+  filter: grayscale(0.3) brightness(0.7) contrast(1.2);
+  border-top: 2px solid #00ffff;
+  border-bottom: 2px solid #ff00ff;
+}
+
+/* CONTATO */
+.contato {
+  background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+  position: relative;
+  padding: 40px;
+}
+
+.contato .contato-card {
+  width: 350px;
+  height: 300px;
+  padding: 0 30px;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(15, 15, 26, 0.95));
+  position: absolute;
+  z-index: 99;
+  border-radius: 16px;
+  top: calc(50% - 150px);
+  left: calc(20% - 170px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.contato .contato-card h1 {
+  padding-right: 58px;
+  color: #00ffff;
+  font-family: 'Orbitron', monospace;
+}
+
+.contato .contato-card li {
+  font-size: .8rem;
+  font-weight: bold;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.contato .contato-card li:hover {
+  color: #00ffff;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  transform: translateX(5px);
+}
+
+.contato .contato-card li svg {
+  width: 16px;
+  margin: 10px;
+  filter: drop-shadow(0 0 2px #00ffff);
+}
+
+/* Scrollbar personalizada - estilo game */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+  border-left: 1px solid #00ffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #00ffff, #ff00ff);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff00ff, #00ffff);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 902px) {
+  .contato {
+    padding: 60px;
+  }
+
+  .contato .contato-card {
+    left: 40px;
+  }
+}
+
+@media (max-width: 850px) {
+  .contato {
+    padding: 40px 0;
+  }
+
+  .contato .contato-card {
+    position: static;
+    margin: 40px auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-content h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    margin-bottom: 55px;
+  }
+
+  header nav ul {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(10px);
+    color: #00ffff;
+    font-weight: bold;
+    height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #00ffff;
+    box-shadow: 0 -5px 20px rgba(0, 255, 255, 0.1);
+  }
+
+  header nav p {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .servicos .card {
+    margin: 20px;
+  }
+  
+  .pacotes .card:hover {
+    transform: scale(1.02);
+  }
+}

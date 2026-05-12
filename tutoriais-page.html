@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create GS | Tutoriais Completos de Game Dev</title>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Montserrat', system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    .header {
+      background: #e60012;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #ffcc00;
+    }
+
+    .back-btn {
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-family: 'Orbitron', monospace;
+      font-weight: bold;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: white;
+      color: #e60012;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      padding: 60px 40px;
+      text-align: center;
+      border-bottom: 4px solid #e60012;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: #e60012;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: #333;
+    }
+
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 30px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: #e60012;
+      border-left: 5px solid #e60012;
+      padding-left: 20px;
+      margin-bottom: 30px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .section h3 {
+      font-size: 1.5rem;
+      color: #cc0010;
+      margin: 25px 0 15px 0;
+    }
+
+    .section p {
+      font-size: 1.05rem;
+      margin-bottom: 15px;
+      color: #2a2a2a;
+      text-align: justify;
+    }
+
+    .card-info {
+      background: #f8f8f8;
+      border-radius: 16px;
+      padding: 25px;
+      margin: 20px 0;
+      border-left: 4px solid #e60012;
+    }
+
+    .card-info h4 {
+      color: #e60012;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .step-number {
+      background: #e60012;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    .step h4 {
+      color: #e60012;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+      border-top: 4px solid #e60012;
+    }
+
+    .footer i {
+      color: #e60012;
+      margin: 0 5px;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .section h2 {
+        font-size: 1.5rem;
+      }
+      .content {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="logo">CREATE <span>GS</span> + NINTENDO</div>
+    <a href="index.html" class="back-btn">← Voltar ao início</a>
+  </div>
+
+  <div class="hero">
+    <h1>🎮 Tutoriais Completos para Criar Jogos</h1>
+    <p>Do zero ao lançamento: guias detalhados, dicas de especialistas e projetos práticos</p>
+  </div>
+
+  <div class="content">
+    <div class="section">
+      <h2>📚 Introdução ao Desenvolvimento de Jogos</h2>
+      <p>Criar um jogo pode parecer um desafio enorme, mas com as ferramentas certas e um bom planejamento, qualquer pessoa pode dar os primeiros passos. Nesta seção, você encontrará tutoriais completos que cobrem desde a escolha da engine até a publicação do seu jogo nas principais plataformas.</p>
+      <p>O mercado de games movimenta bilhões de dólares anualmente e está em constante expansão. Seja para criar um hobby, um projeto independente ou iniciar uma carreira profissional, o aprendizado contínuo é fundamental. Nossos tutoriais são desenvolvidos em parceria com a Nintendo, trazendo boas práticas e conteúdos exclusivos.</p>
+      
+      <div class="card-info">
+        <h4>⭐ Por onde começar?</h4>
+        <p>Se você nunca criou um jogo antes, recomendamos começar com ferramentas sem código como Construct 3 ou GameMaker. Elas permitem entender a lógica de programação visual antes de partir para linguagens mais complexas. Após dominar os conceitos básicos, você pode evoluir para Godot, Unity ou Unreal Engine.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 Guia Passo a Passo: Seu Primeiro Jogo</h2>
+      <p>Vamos criar um jogo 2D simples do zero. Este tutorial cobre todas as etapas essenciais:</p>
+      
+      <div class="grid-2">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Definindo a ideia</h4>
+          <p>Crie um documento de design com a mecânica principal, objetivos, personagens e regras. Um bom planejamento evita retrabalho e mantém o foco.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Escolhendo a engine</h4>
+          <p>Para iniciantes, Godot ou Construct 3 são excelentes opções. Ambos têm interfaces intuitivas e vasta documentação gratuita.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Criando os assets</h4>
+          <p>Use ferramentas como Aseprite (pixel art), Blender (3D) ou audacity (sons). Você também pode usar assets gratuitos de bibliotecas online.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>Programando a lógica</h4>
+          <p>Implemente movimentação, colisões, pontuação e fases. Teste cada mecânica separadamente antes de integrar tudo.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <h4>Testando e refinando</h4>
+          <p>Peça para amigos testarem e dar feedback. O playtesting é essencial para identificar bugs e melhorar a diversão.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">6</div>
+          <h4>Publicando o jogo</h4>
+          <p>Plataformas como itch.io, Steam, Google Play e App Store permitem lançar seu jogo. A Nintendo também oferece programas para desenvolvedores independentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🕹️ Tutoriais Avançados</h2>
+      <p>Para desenvolvedores que já possuem experiência, preparamos conteúdos mais aprofundados:</p>
+      
+      <div class="card-info">
+        <h4>🎨 Otimização de performance para Nintendo Switch</h4>
+        <p>A Nintendo Switch é um hardware poderoso, mas requer otimizações específicas. Técnicas como uso eficiente de texturas, reduzir draw calls, implementar LOD (Level of Detail) e balancear qualidade gráfica com taxa de quadros são essenciais. A parceria Create GS + Nintendo oferece materiais exclusivos sobre profiling e melhores práticas para a plataforma.</p>
+      </div>
+      
+      <div class="card-info">
+        <h4>🤖 IA para jogos</h4>
+        <p>Inimigos inteligentes, pathfinding com A*, máquinas de estado finito (FSM) e árvores de comportamento. Aprenda a criar NPCs que reagem ao jogador de forma realista e desafiadora, elevando a qualidade do seu jogo.</p>
+      </div>
+      
+      <div class="card-info">
+        <h4>🌍 Multiplayer e networking</h4>
+        <p>Implementando multiplayer local e online. Conceitos como sincronização de estado, autoridade de servidor, latência e rollback netcode são explicados com exemplos práticos em Unity e Unreal Engine.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📖 Recursos Educacionais Recomendados</h2>
+      <p>Além dos nossos tutoriais, existem excelentes fontes de aprendizado:</p>
+      <p>• <strong>Documentação oficial</strong> de cada engine (Unity Learn, Godot Docs, Unreal Online Learning)<br>
+      • <strong>Canais no YouTube</strong>: Brackeys (Godot/Unity), UnrealCG, Game Maker's Toolkit<br>
+      • <strong>Cursos gratuitos</strong> na plataforma Coursera e edX sobre game design e programação<br>
+      • <strong>Livros</strong>: "The Art of Game Design" (Jesse Schell) e "Game Programming Patterns" (Robert Nystrom)<br>
+      • <strong>Game Jams</strong>: Participe de eventos como Ludum Dare, Global Game Jam e as game jams da Nintendo</p>
+      <p>A prática constante é o melhor caminho. Desenvolva pequenos projetos, estude códigos de outros desenvolvedores e nunca pare de aprender. A comunidade de game dev é acolhedora e está sempre disposta a ajudar.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><i data-feather="heart"></i> Tutoriais desenvolvidos com o apoio da parceria Create GS x Nintendo</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;">© 2025 Create GS - Todos os direitos reservados</p>
+  </div>
+
+  <script>
+    feather.replace();
+  </script>
+</body>
+
+</html>
